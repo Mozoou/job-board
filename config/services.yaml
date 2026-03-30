@@ -1,0 +1,39 @@
+parameters:
+
+services:
+    # Default config: autowire + autoconfigure for everything in src/
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    # CERTIFICATION TOPIC: Tagging all SkillScorerInterface implementations automatically.
+    #
+    # autoconfigure: true (set above) means Symfony reads the interface and
+    # automatically applies tags — BUT only if you register it here.
+    #
+    # This line tells Symfony: "any service implementing SkillScorerInterface
+    # should automatically receive the tag 'app.skill_scorer'".
+    #
+    # MatchingService then collects them all via #[TaggedIterator('app.skill_scorer')].
+    #
+    # Read: https://symfony.com/doc/current/service_container/tags.html#autoconfiguring-tags
+    App\Matching\SkillScorerInterface:
+        tags: ['app.skill_scorer']
+
+    # CERTIFICATION TOPIC: Service decoration example.
+    #
+    # Uncomment this block when you want to add caching on top of MatchingService
+    # without modifying MatchingService itself. This is the Decorator pattern.
+    #
+    # App\Matching\CachedMatchingService:
+    #     decorates: App\Matching\MatchingService
+    #     arguments:
+    #         $inner: '@.inner'
+    #         $cache: '@cache.app'
